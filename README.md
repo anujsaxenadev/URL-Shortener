@@ -1,32 +1,23 @@
 # URL-Shortener
 
-A clean, minimal URL shortener. It has a static website for GitHub Pages and
-two small Python microservices for self-hosted short links and redirects.
+A simple URL shortener with a clean website and two small Python services.
 
 **Live website:** <https://anujsaxenadev.github.io/URL-Shortener/>
 
-## Features
+![Website screenshot](docs/screenshot.png)
 
-- Shorten any `http` or `https` URL in one step.
-- Optional custom alias in self-hosted mode.
-- Two independent services: link service and redirect service.
-- Clean architecture with SOLID boundaries and small interfaces.
-- Responsive, minimal website with light and dark themes.
-- Works on GitHub Pages in demo mode with no server.
-- Tests for domain rules, storage, cache and HTTP APIs.
+## What it does
 
-## Architecture
+- Turns a long URL into a short link.
+- Shows a copy button and a list of recent links.
+- Works on GitHub Pages with no server. In this mode it uses the free is.gd API and does not support custom aliases.
+- Runs as two services when you host it yourself: a link service that stores links in SQLite, and a redirect service that sends visitors to the target URL.
 
-```text
-Browser ──> Static website (docs/, GitHub Pages)
-              │ POST /api/links
-              ▼
-          Link service (:8000) ──> SQLite
+## Website
 
-Browser ──> Redirect service (:8001) ──GET /api/links/{code}──> Link service
-```
+The site is in `docs/` and deploys with GitHub Actions. To connect it to your own services, set the two values in `docs/config.js`. If `apiBaseUrl` is empty, the site runs in demo mode with is.gd.
 
-## Quick start
+## Run the services locally
 
 ```bash
 python3 -m venv .venv
@@ -40,24 +31,16 @@ uvicorn services.link_service.main:create_app --factory --host 127.0.0.1 --port 
 uvicorn services.redirect_service.main:create_app --factory --host 127.0.0.1 --port 8001
 ```
 
-Set the values from `.env.example` in your shell to change defaults.
-
-## Website
-
-The GitHub Pages site is in `docs/` and deploys through
-`.github/workflows/pages.yml`. By default it runs in demo mode and uses the
-free is.gd API. To connect it to your own services, edit `docs/config.js`.
-
-## Documentation
-
-- [Architecture](docs/architecture.md)
-- [API reference](docs/api.md)
-- [Deployment](docs/deployment.md)
-- [Development guide](docs/development.md)
-
 ## Tests
 
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest
 ```
+
+## Docs
+
+- [Architecture](docs/architecture.md)
+- [API reference](docs/api.md)
+- [Deployment](docs/deployment.md)
+- [Development guide](docs/development.md)
