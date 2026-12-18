@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shortly — URL Shortener</title>
+    <meta
+      name="description"
+      content="A clean, minimal URL shortener. Turn long links into short ones in one step."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M12.5 19.5l7-7M11 15l-2 2a3.5 3.5 0 005 5l2-2M21 17l2-2a3.5 3.5 0 00-5-5l-2 2' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <span class="badge" id="mode-badge">Loading…</span>
+        <h1>Shorten your links.</h1>
+        <p class="subtitle">
+          Turn long URLs into short, clean links in one step.
+        </p>
+      </header>
+
+      <section class="card" aria-label="URL shortener">
+        <form id="shorten-form" novalidate>
+          <label class="sr-only" for="url-input">Long URL</label>
+          <div class="field-row">
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              inputmode="url"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="https://example.com/very/long/link"
+              required
+            />
+            <button type="submit" id="submit-button">Shorten</button>
+          </div>
+
+          <details class="options" id="alias-options">
+            <summary>Custom alias</summary>
+            <div class="alias-row">
+              <span class="prefix" id="alias-prefix">/</span>
+              <label class="sr-only" for="alias-input">Custom alias</label>
+              <input
+                id="alias-input"
+                name="alias"
+                type="text"
+                maxlength="32"
+                pattern="[a-z0-9][a-z0-9-]{2,31}"
+                placeholder="my-link"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </div>
+          </details>
+
+          <p class="message" id="message" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div class="result" id="result" hidden>
+          <div class="result-info">
+            <span class="result-label">Short link</span>
+            <a id="short-link" href="#" target="_blank" rel="noopener"></a>
+            <span class="result-target" id="result-target"></span>
+          </div>
+          <button type="button" class="copy-button" id="copy-button">
+            Copy
+          </button>
+        </div>
+      </section>
+
+      <section class="recent" id="recent-section" hidden aria-label="Recent links">
+        <h2>Recent</h2>
+        <ul class="recent-list" id="recent-list"></ul>
+      </section>
+
+      <footer class="footer">
+        <span id="mode-note"></span>
+        <a
+          href="https://github.com/anujsaxenadev/URL-Shortener"
+          target="_blank"
+          rel="noopener"
+          >Source</a
+        >
+      </footer>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
